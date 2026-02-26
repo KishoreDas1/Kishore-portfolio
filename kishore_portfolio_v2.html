@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kishore Das — Digital Performance Marketer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black: #0c0c0c;
+  --white: #f5f2ec;
+  --cream: #ede8de;
+  --lime: #c6f135;
+  --orange: #ff5533;
+  --blue: #1a1aff;
+  --gray: #888;
+  --gray2: #222;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  cursor: none;
+  overflow-x: hidden;
+}
+
+/* CUSTOM CURSOR */
+#cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--lime);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, background 0.3s;
+}
+#cursor-ring {
+  position: fixed;
+  width: 40px; height: 40px;
+  border: 1px solid rgba(198,241,53,0.4);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: all 0.15s ease-out;
+}
+body:hover #cursor { opacity: 1; }
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 24px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  mix-blend-mode: normal;
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  color: var(--white);
+}
+.nav-logo span { color: var(--lime); }
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 14px;
+  color: var(--gray);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  padding: 10px 24px;
+  background: var(--lime);
+  color: var(--black);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.nav-cta:hover { background: var(--white); transform: scale(1.04); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 48px 80px;
+  position: relative;
+  overflow: hidden;
+  background: var(--black);
+}
+.hero-bg-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(100px, 18vw, 280px);
+  font-weight: 800;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.04);
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: -5px;
+  user-select: none;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(198,241,53,0.1);
+  border: 1px solid rgba(198,241,53,0.25);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 13px;
+  color: var(--lime);
+  font-family: 'DM Mono', monospace;
+  margin-bottom: 32px;
+  width: fit-content;
+}
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--lime);
+  border-radius: 50%;
+  animation: blink 1.4s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+h1.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(52px, 8vw, 110px);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -3px;
+  max-width: 900px;
+  margin-bottom: 40px;
+}
+h1.hero-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--lime);
+  font-family: 'DM Sans', sans-serif;
+}
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+}
+.hero-desc {
+  font-size: 16px;
+  color: var(--gray);
+  max-width: 380px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+.hero-stats {
+  display: flex;
+  gap: 40px;
+}
+.h-stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+  color: var(--lime);
+  line-height: 1;
+}
+.h-stat-label {
+  font-size: 12px;
+  color: var(--gray);
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+.hero-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin: 48px 48px 0;
+}
+
+/* ─── MARQUEE ─── */
+.marquee-wrap {
+  padding: 20px 0;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: var(--lime);
+}
+.marquee-track {
+  display: flex;
+  animation: marquee 20s linear infinite;
+  width: max-content;
+}
+.marquee-item {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--black);
+  padding: 0 32px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.marquee-item::after {
+  content: '◆';
+  font-size: 10px;
+  opacity: 0.4;
+}
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ─── SECTION COMMONS ─── */
+.section { padding: 120px 48px; }
+.section-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--lime);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-tag::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--lime);
+}
+h2.section-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 1;
+  letter-spacing: -2px;
+  margin-bottom: 64px;
+}
+h2.section-title span { color: var(--lime); }
+h2.section-title em { font-style: italic; font-weight: 400; }
+
+/* ─── PLATFORMS ─── */
+.platforms-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 24px;
+  overflow: hidden;
+}
+.platform-card {
+  background: #111;
+  padding: 48px;
+  transition: background 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.platform-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 0;
+  transition: height 0.4s;
+}
+.platform-card:hover { background: #161616; }
+.platform-card:hover::before { height: 3px; }
+.pc-google:hover::before { background: #ea4335; }
+.pc-meta:hover::before { background: #0866ff; }
+.pc-linkedin:hover::before { background: #0a66c2; }
+.pc-youtube:hover::before { background: #ff0000; }
+.pc-instagram:hover::before { background: linear-gradient(90deg,#833ab4,#e1306c,#fcaf45); }
+
+.platform-icon-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+.p-icon {
+  font-size: 28px;
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.p-period {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--gray);
+  padding: 5px 12px;
+  background: #1a1a1a;
+  border-radius: 999px;
+}
+.p-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  margin-bottom: 32px;
+  letter-spacing: -0.5px;
+}
+.p-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.p-metric-val {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+.p-metric-key {
+  font-size: 12px;
+  color: var(--gray);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+.p-metric-delta {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  margin-top: 6px;
+  color: var(--lime);
+}
+
+/* BAR CHART */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 60px;
+  padding-top: 8px;
+}
+.bc-bar {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  animation: barUp 0.7s ease-out both;
+  transform-origin: bottom;
+  opacity: 0.75;
+  transition: opacity 0.2s;
+}
+.bc-bar:hover { opacity: 1; }
+@keyframes barUp { from{transform:scaleY(0)} to{transform:scaleY(1)} }
+
+/* FULL-WIDTH PLATFORM (instagram) */
+.platform-card.full {
+  grid-column: 1 / -1;
+}
+.full .p-metrics {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+/* ─── IMPACT / BEFORE-AFTER ─── */
+.impact-section { background: var(--cream); color: var(--black); }
+.impact-section .section-tag { color: var(--orange); }
+.impact-section .section-tag::before { background: var(--orange); }
+.impact-section h2.section-title { color: var(--black); }
+.impact-section h2.section-title span { color: var(--orange); }
+
+.compare-row {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr;
+  align-items: start;
+  gap: 0;
+}
+.compare-col { padding: 0 8px; }
+.compare-divider-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 60px;
+  gap: 0;
+}
+.vs-pill {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: sticky;
+  top: 50%;
+}
+.compare-line { flex: 1; width: 1px; background: rgba(0,0,0,0.12); }
+
+.compare-header {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 16px 20px;
+  border-radius: 12px 12px 0 0;
+  margin-bottom: 2px;
+}
+.before-header { background: #e8e0d0; color: rgba(0,0,0,0.45); }
+.after-header { background: var(--black); color: var(--lime); }
+
+.compare-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  background: white;
+  margin-bottom: 2px;
+  font-size: 15px;
+}
+.compare-item.after-item { background: #111; color: var(--white); }
+.compare-item:last-child { border-radius: 0 0 12px 12px; margin-bottom: 0; }
+.c-label { color: inherit; opacity: 0.6; font-size: 13px; }
+.c-val {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+}
+.after-item .c-val { color: var(--lime); }
+
+/* ─── JOURNEY TIMELINE ─── */
+.timeline-wrap {
+  position: relative;
+}
+.tl-line {
+  position: absolute;
+  left: 200px;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: rgba(255,255,255,0.08);
+}
+.tl-entry {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 0;
+  padding: 48px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  position: relative;
+  align-items: start;
+}
+.tl-entry::before {
+  content: '';
+  position: absolute;
+  left: 196px;
+  top: 56px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 3px rgba(198,241,53,0.15);
+}
+.tl-year {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--gray);
+  padding-right: 40px;
+  line-height: 1;
+  padding-top: 4px;
+}
+.tl-content { padding-left: 48px; }
+.tl-company { font-size: 13px; color: var(--gray); margin-bottom: 6px; font-weight: 500; }
+.tl-role {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.5px;
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+.tl-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tl-pill {
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  color: var(--white);
+}
+.tl-pill strong { color: var(--lime); font-weight: 700; }
+.tl-pill.o strong { color: var(--orange); }
+.tl-pill.b strong { color: #4d9fff; }
+.tl-pill.p strong { color: #c77dff; }
+
+/* ─── BLOGS ─── */
+.blogs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 24px;
+  overflow: hidden;
+}
+.blog-card {
+  background: #0f0f0f;
+  padding: 40px;
+  transition: background 0.3s;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.blog-card::after {
+  content: '→';
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  font-size: 24px;
+  color: var(--lime);
+  opacity: 0;
+  transform: translate(-8px, 8px);
+  transition: all 0.3s;
+}
+.blog-card:hover { background: #131313; }
+.blog-card:hover::after { opacity: 1; transform: translate(0,0); }
+.blog-tag {
+  display: inline-flex;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  width: fit-content;
+}
+.bt-p { background: rgba(198,241,53,0.1); color: var(--lime); }
+.bt-s { background: rgba(77,159,255,0.1); color: #4d9fff; }
+.bt-d { background: rgba(255,85,51,0.1); color: var(--orange); }
+.blog-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 72px;
+  font-weight: 800;
+  color: rgba(255,255,255,0.04);
+  line-height: 1;
+  margin: -8px 0;
+  letter-spacing: -3px;
+}
+.blog-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+}
+.blog-excerpt { font-size: 14px; color: var(--gray); line-height: 1.6; font-weight: 300; }
+.blog-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  font-size: 12px;
+  color: var(--gray);
+  font-family: 'DM Mono', monospace;
+}
+
+/* ─── CLIENTS ─── */
+.clients-section {
+  background: var(--gray2);
+}
+.clients-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.client-tag {
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.25s;
+  cursor: default;
+}
+.client-tag:hover {
+  background: var(--lime);
+  color: var(--black);
+  border-color: var(--lime);
+  transform: scale(1.05);
+}
+
+/* ─── SKILLS ─── */
+.skills-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.skill-group {
+  background: #111;
+  padding: 40px;
+}
+.skill-group-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--lime);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.skill-list { list-style: none; }
+.skill-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,0.7);
+  transition: color 0.2s;
+}
+.skill-list li:hover { color: var(--white); }
+.skill-list li::before {
+  content: '→';
+  font-size: 13px;
+  color: var(--lime);
+  flex-shrink: 0;
+}
+.skill-list li:last-child { border-bottom: none; }
+
+/* ─── CTA ─── */
+.cta-section {
+  background: var(--lime);
+  padding: 120px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.cta-bg-num {
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  font-family: 'Syne', sans-serif;
+  font-size: 300px;
+  font-weight: 800;
+  color: rgba(0,0,0,0.06);
+  line-height: 1;
+  letter-spacing: -10px;
+  pointer-events: none;
+  user-select: none;
+}
+.cta-section h2 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 0.95;
+  letter-spacing: -3px;
+  color: var(--black);
+  margin-bottom: 40px;
+  max-width: 700px;
+  position: relative;
+}
+.cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  position: relative;
+}
+.cta-contact-info { font-size: 16px; color: rgba(0,0,0,0.6); }
+.cta-contact-info a { color: var(--black); font-weight: 700; text-decoration: none; display: block; font-size: 20px; margin-top: 6px; }
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 40px;
+  background: var(--black);
+  color: var(--lime);
+  border-radius: 999px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+.cta-btn:hover { background: var(--white); color: var(--black); transform: scale(1.04); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: #080808;
+  padding: 40px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--white);
+}
+.footer-logo span { color: var(--lime); }
+.footer-info {
+  font-size: 13px;
+  color: var(--gray);
+  font-family: 'DM Mono', monospace;
+  text-align: center;
+}
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+.footer-links a {
+  font-size: 13px;
+  color: var(--gray);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--lime); }
+
+/* ─── SCROLL FADE ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  nav { padding: 20px 24px; }
+  .nav-links { display: none; }
+  .hero, .section, .cta-section { padding-left: 24px; padding-right: 24px; }
+  .hero-divider { margin: 32px 24px 0; }
+  .hero-bottom { flex-direction: column; align-items: flex-start; }
+  .platforms-grid, .blogs-grid, .skills-wrap, .compare-row { grid-template-columns: 1fr; }
+  .compare-divider-col { display: none; }
+  .platform-card.full .p-metrics { grid-template-columns: repeat(3,1fr); }
+  .tl-entry { grid-template-columns: 1fr; }
+  .tl-line { display: none; }
+  .tl-content { padding-left: 0; }
+  footer { flex-direction: column; gap: 16px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">KD<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#platforms">Platforms</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#clients">Clients</a></li>
+  </ul>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text" aria-hidden="true">GROWTH</div>
+  <div class="hero-badge">Available for new projects · Mumbai, India</div>
+  <h1 class="hero-title">
+    Digital Performance<br>
+    <em>Marketer.</em><br>
+    Results First.
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">12+ years turning ad spend into measurable growth. Full-funnel strategist across Google, Meta, LinkedIn, YouTube &amp; Instagram. ₹1Cr+ managed. Up to 6x ROAS delivered.</p>
+    <div class="hero-stats">
+      <div>
+        <div class="h-stat-num">6x</div>
+        <div class="h-stat-label">Peak ROAS</div>
+      </div>
+      <div>
+        <div class="h-stat-num">−40%</div>
+        <div class="h-stat-label">CPL Reduced</div>
+      </div>
+      <div>
+        <div class="h-stat-num">12+</div>
+        <div class="h-stat-label">Years Exp.</div>
+      </div>
+      <div>
+        <div class="h-stat-num">20M+</div>
+        <div class="h-stat-label">Content Views</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="hero-divider"></div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Google Ads</span>
+    <span class="marquee-item">Meta Ads</span>
+    <span class="marquee-item">LinkedIn ABM</span>
+    <span class="marquee-item">YouTube Strategy</span>
+    <span class="marquee-item">Instagram Growth</span>
+    <span class="marquee-item">Full-Funnel Strategy</span>
+    <span class="marquee-item">GA4 Analytics</span>
+    <span class="marquee-item">Attribution Modeling</span>
+    <span class="marquee-item">CRO & A/B Testing</span>
+    <span class="marquee-item">Demand Generation</span>
+    <span class="marquee-item">Google Ads</span>
+    <span class="marquee-item">Meta Ads</span>
+    <span class="marquee-item">LinkedIn ABM</span>
+    <span class="marquee-item">YouTube Strategy</span>
+    <span class="marquee-item">Instagram Growth</span>
+    <span class="marquee-item">Full-Funnel Strategy</span>
+    <span class="marquee-item">GA4 Analytics</span>
+    <span class="marquee-item">Attribution Modeling</span>
+    <span class="marquee-item">CRO & A/B Testing</span>
+    <span class="marquee-item">Demand Generation</span>
+  </div>
+</div>
+
+<!-- PLATFORMS -->
+<section class="section" id="platforms">
+  <div class="section-tag reveal">Channel Performance</div>
+  <h2 class="section-title reveal">Platform <span>Dashboards</span></h2>
+
+  <div class="platforms-grid reveal">
+
+    <!-- GOOGLE -->
+    <div class="platform-card pc-google">
+      <div class="platform-icon-row">
+        <div class="p-icon">🔴</div>
+        <span class="p-period">Jan 2024 – Jan 2026</span>
+      </div>
+      <div class="p-title">Google Ads</div>
+      <div class="p-metrics">
+        <div>
+          <div class="p-metric-val" style="color:#ea4335">4.1x</div>
+          <div class="p-metric-key">ROAS</div>
+          <div class="p-metric-delta">↑ +22% vs prior</div>
+        </div>
+        <div>
+          <div class="p-metric-val" style="color:#c6f135">−40%</div>
+          <div class="p-metric-key">Cost Per Lead</div>
+          <div class="p-metric-delta">↑ Efficiency</div>
+        </div>
+        <div>
+          <div class="p-metric-val" style="color:#4d9fff">₹1Cr+</div>
+          <div class="p-metric-key">Spend Managed</div>
+          <div class="p-metric-delta">↑ Actively</div>
+        </div>
+      </div>
+      <div class="bar-chart">
+        <div class="bc-bar" style="height:50%;background:#ea4335;animation-delay:0.0s"></div>
+        <div class="bc-bar" style="height:62%;background:#ea4335;animation-delay:0.05s"></div>
+        <div class="bc-bar" style="height:44%;background:#ea4335;animation-delay:0.1s"></div>
+        <div class="bc-bar" style="height:72%;background:#ea4335;animation-delay:0.15s"></div>
+        <div class="bc-bar" style="height:80%;background:#ea4335;animation-delay:0.2s"></div>
+        <div class="bc-bar" style="height:88%;background:#ea4335;animation-delay:0.25s"></div>
+        <div class="bc-bar" style="height:76%;background:#ea4335;animation-delay:0.3s"></div>
+        <div class="bc-bar" style="height:95%;background:#ea4335;animation-delay:0.35s"></div>
+        <div class="bc-bar" style="height:82%;background:#ea4335;animation-delay:0.4s"></div>
+        <div class="bc-bar" style="height:100%;background:#ea4335;animation-delay:0.45s"></div>
+        <div class="bc-bar" style="height:90%;background:#ea4335;animation-delay:0.5s"></div>
+        <div class="bc-bar" style="height:97%;background:#ea4335;animation-delay:0.55s"></div>
+      </div>
+    </div>
+
+    <!-- META -->
+    <div class="platform-card pc-meta">
+      <div class="platform-icon-row">
+        <div class="p-icon">🔵</div>
+        <span class="p-period">Jan 2024 – Jan 2026</span>
+      </div>
+      <div class="p-title">Meta Ads</div>
+      <div class="p-metrics">
+        <div>
+          <div class="p-metric-val" style="color:#0866ff">3.5x</div>
+          <div class="p-metric-key">ROAS</div>
+          <div class="p-metric-delta">↑ +18% vs prior</div>
+        </div>
+        <div>
+          <div class="p-metric-val" style="color:#c6f135">+42%</div>
+          <div class="p-metric-key">Lead Quality</div>
+          <div class="p-metric-delta">↑ Improved</div>
+        </div>
+        <div>
+          <div class="p-metric-val" style="color:#c77dff">+25%</div>
+          <div class="p-metric-key">CTR Lift</div>
+          <div class="p-metric-delta">↑ Creative opt.</div>
+        </div>
+      </div>
+      <div class="bar-chart">
+        <div class="bc-bar" style="height:35%;background:#0866ff;animation-delay:0s"></div>
+        <div class="bc-bar" style="height:48%;background:#0866ff;animation-delay:0.05s"></div>
+        <div class="bc-bar" style="height:55%;background:#0866ff;animation-delay:0.1s"></div>
+        <div class="bc-bar" style="height:50%;background:#0866ff;animation-delay:0.15s"></div>
+        <div class="bc-bar" style="height:65%;background:#0866ff;animation-delay:0.2s"></div>
+        <div class="bc-bar" style="height:70%;background:#0866ff;animation-delay:0.25s"></div>
+        <div class="bc-bar" style="height:78%;background:#0866ff;animation-delay:0.3s"></div>
+        <div class="bc-bar" style="height:85%;background:#0866ff;animation-delay:0.35s"></div>
+        <div class="bc-bar" style="height:88%;background:#0866ff;animation-delay:0.4s"></div>
+        <div class="bc-bar" style="height:95%;background:#0866ff;animation-delay:0.45s"></div>
+        <div class="bc-bar" style="height:92%;background:#0866ff;animation-delay:0.5s"></div>
+        <div class="bc-bar" style="height:100%;background:#0866ff;animation-delay:0.55s"></div>
+      </div>
+    </div>
+
+    <!-- LINKEDIN -->
+    <div class="platform-card pc-linkedin">
+      <div class="platform-icon-row">
+        <div class="p-icon">💼</div>
+        <span class="p-period">2018 – 2024 (North America)</span>
+      </div>
+      <div class="p-title">LinkedIn Ads (ABM)</div>
+      <div class="p-metrics">
+        <div>
+          <div class="p-metric-val" style="color:#0a66c2">+38%</div>
+          <div class="p-metric-key">Sales-Qualified Leads</div>
+          <div class="p-metric-delta">↑ ABM intent targeting</div>
+        </div>
+        <div>
+          <div class="p-metric-val" style="color:#c6f135">−30%</div>
+          <div class="p-metric-key">Cost Per Lead</div>
+          <div class="p-metric-delta">↑ Attribution-led</div>
+        </div>
+        <div>
+          <div class="p-metric-val" style="color:#ff5533">6x</div>
+          <div class="p-metric-key">Peak ROAS</div>
+          <div class="p-metric-delta">↑ Enterprise accounts</div>
+        </div>
+      </div>
+      <div class="bar-chart">
+        <div class="bc-bar" style="height:45%;background:#0a66c2;animation-delay:0s"></div>
+        <div class="bc-bar" style="height:55%;background:#0a66c2;animation-delay:0.05s"></div>
+        <div class="bc-bar" style="height:62%;background:#0a66c2;animation-delay:0.1s"></div>
+        <div class="bc-bar" style="height:58%;background:#0a66c2;animation-delay:0.15s"></div>
+        <div class="bc-bar" style="height:72%;background:#0a66c2;animation-delay:0.2s"></div>
+        <div class="bc-bar" style="height:80%;background:#0a66c2;animation-delay:0.25s"></div>
+        <div class="bc-bar" style="height:75%;background:#0a66c2;animation-delay:0.3s"></div>
+        <div class="bc-bar" style="height:88%;background:#0a66c2;animation-delay:0.35s"></div>
+        <div class="bc-bar" style="height:85%;background:#0a66c2;animation-delay:0.4s"></div>
+        <div class="bc-bar" style="height:94%;background:#0a66c2;animation-delay:0.45s"></div>
+        <div class="bc-bar" style="height:92%;background:#0a66c2;animation-delay:0.5s"></div>
+        <div class="bc-bar" style="height:100%;background:#0a66c2;animation-delay:0.55s"></div>
+      </div>
+    </div>
+
+    <!-- YOUTUBE -->
+    <div class="platform-card pc-youtube">
+      <div class="platform-icon-row">
+        <div class="p-icon">▶️</div>
+        <span class="p-period">2021 – 2026</span>
+      </div>
+      <div class="p-title">YouTube Ads</div>
+      <div class="p-metrics">
+        <div>
+          <div class="p-metric-val" style="color:#ff0000">20M+</div>
+          <div class="p-metric-key">Content Views</div>
+          <div class="p-metric-delta">↑ Paid + Organic</div>
+        </div>
+        <div>
+          <div class="p-metric-val" style="color:#c6f135">+32%</div>
+          <div class="p-metric-key">Lower Funnel</div>
+          <div class="p-metric-delta">↑ Contribution</div>
+        </div>
+        <div>
+          <div class="p-metric-val" style="color:#c77dff">50+</div>
+          <div class="p-metric-key">Webinars Run</div>
+          <div class="p-metric-delta">↑ Demand gen</div>
+        </div>
+      </div>
+      <div class="bar-chart">
+        <div class="bc-bar" style="height:25%;background:#ff0000;animation-delay:0s"></div>
+        <div class="bc-bar" style="height:38%;background:#ff0000;animation-delay:0.05s"></div>
+        <div class="bc-bar" style="height:45%;background:#ff0000;animation-delay:0.1s"></div>
+        <div class="bc-bar" style="height:52%;background:#ff0000;animation-delay:0.15s"></div>
+        <div class="bc-bar" style="height:48%;background:#ff0000;animation-delay:0.2s"></div>
+        <div class="bc-bar" style="height:65%;background:#ff0000;animation-delay:0.25s"></div>
+        <div class="bc-bar" style="height:72%;background:#ff0000;animation-delay:0.3s"></div>
+        <div class="bc-bar" style="height:80%;background:#ff0000;animation-delay:0.35s"></div>
+        <div class="bc-bar" style="height:85%;background:#ff0000;animation-delay:0.4s"></div>
+        <div class="bc-bar" style="height:90%;background:#ff0000;animation-delay:0.45s"></div>
+        <div class="bc-bar" style="height:95%;background:#ff0000;animation-delay:0.5s"></div>
+        <div class="bc-bar" style="height:100%;background:#ff0000;animation-delay:0.55s"></div>
+      </div>
+    </div>
+
+    <!-- INSTAGRAM (full width) -->
+    <div class="platform-card pc-instagram full">
+      <div class="platform-icon-row">
+        <div class="p-icon">📸</div>
+        <span class="p-period">2021 – 2026 · MPM + Brand Clients</span>
+      </div>
+      <div class="p-title">Instagram Marketing</div>
+      <div class="p-metrics">
+        <div>
+          <div class="p-metric-val" style="color:#e1306c">130K+</div>
+          <div class="p-metric-key">Followers Built</div>
+          <div class="p-metric-delta">↑ Organic growth</div>
+        </div>
+        <div>
+          <div class="p-metric-val" style="color:#c6f135">+40%</div>
+          <div class="p-metric-key">Registration Rate</div>
+          <div class="p-metric-delta">↑ Partner programs</div>
+        </div>
+        <div>
+          <div class="p-metric-val" style="color:#fcaf45">+20%</div>
+          <div class="p-metric-key">CTR via Creative</div>
+          <div class="p-metric-delta">↑ A/B tested</div>
+        </div>
+        <div>
+          <div class="p-metric-val" style="color:#ff5533">−32%</div>
+          <div class="p-metric-key">Cost Per Engage</div>
+          <div class="p-metric-delta">↑ Audience opt.</div>
+        </div>
+        <div>
+          <div class="p-metric-val" style="color:#c77dff">50+</div>
+          <div class="p-metric-key">Active Campaigns</div>
+          <div class="p-metric-delta">↑ Multi-format</div>
+        </div>
+      </div>
+      <div class="bar-chart" style="height:72px;">
+        <div class="bc-bar" style="height:30%;background:linear-gradient(180deg,#833ab4,#e1306c);animation-delay:0s"></div>
+        <div class="bc-bar" style="height:38%;background:linear-gradient(180deg,#833ab4,#e1306c);animation-delay:0.04s"></div>
+        <div class="bc-bar" style="height:45%;background:linear-gradient(180deg,#833ab4,#e1306c);animation-delay:0.08s"></div>
+        <div class="bc-bar" style="height:42%;background:linear-gradient(180deg,#833ab4,#e1306c);animation-delay:0.12s"></div>
+        <div class="bc-bar" style="height:55%;background:linear-gradient(180deg,#833ab4,#e1306c);animation-delay:0.16s"></div>
+        <div class="bc-bar" style="height:60%;background:linear-gradient(180deg,#833ab4,#e1306c);animation-delay:0.2s"></div>
+        <div class="bc-bar" style="height:68%;background:linear-gradient(180deg,#833ab4,#e1306c);animation-delay:0.24s"></div>
+        <div class="bc-bar" style="height:65%;background:linear-gradient(180deg,#833ab4,#e1306c);animation-delay:0.28s"></div>
+        <div class="bc-bar" style="height:75%;background:linear-gradient(180deg,#833ab4,#e1306c);animation-delay:0.32s"></div>
+        <div class="bc-bar" style="height:82%;background:linear-gradient(180deg,#833ab4,#e1306c);animation-delay:0.36s"></div>
+        <div class="bc-bar" style="height:88%;background:linear-gradient(180deg,#833ab4,#e1306c);animation-delay:0.4s"></div>
+        <div class="bc-bar" style="height:86%;background:linear-gradient(180deg,#833ab4,#e1306c);animation-delay:0.44s"></div>
+        <div class="bc-bar" style="height:92%;background:linear-gradient(180deg,#833ab4,#e1306c);animation-delay:0.48s"></div>
+        <div class="bc-bar" style="height:97%;background:linear-gradient(180deg,#833ab4,#e1306c);animation-delay:0.52s"></div>
+        <div class="bc-bar" style="height:95%;background:linear-gradient(180deg,#833ab4,#e1306c);animation-delay:0.56s"></div>
+        <div class="bc-bar" style="height:100%;background:linear-gradient(180deg,#833ab4,#e1306c);animation-delay:0.6s"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BEFORE vs AFTER -->
+<section class="section impact-section" id="impact">
+  <div class="section-tag reveal">Impact Analysis</div>
+  <h2 class="section-title reveal">Before vs <span>After</span></h2>
+
+  <div class="compare-row reveal">
+    <div class="compare-col">
+      <div class="compare-header before-header">⚠ Before Kishore</div>
+      <div class="compare-item"><span class="c-label">Cost Per Lead</span><span class="c-val" style="color:#888">Baseline / High</span></div>
+      <div class="compare-item"><span class="c-label">Lead Quality</span><span class="c-val" style="color:#888">Unoptimized</span></div>
+      <div class="compare-item"><span class="c-label">Reporting Cycle</span><span class="c-val" style="color:#888">Manual & Slow</span></div>
+      <div class="compare-item"><span class="c-label">Conversion Rate</span><span class="c-val" style="color:#888">Below Potential</span></div>
+      <div class="compare-item"><span class="c-label">ROAS</span><span class="c-val" style="color:#888">1x – 2x</span></div>
+      <div class="compare-item"><span class="c-label">Audience Targeting</span><span class="c-val" style="color:#888">Generic / Broad</span></div>
+      <div class="compare-item"><span class="c-label">Campaign Delays</span><span class="c-val" style="color:#888">Frequent</span></div>
+    </div>
+    <div class="compare-divider-col">
+      <div class="compare-line"></div>
+      <div class="vs-pill">VS</div>
+      <div class="compare-line"></div>
+    </div>
+    <div class="compare-col">
+      <div class="compare-header after-header">✓ After Kishore</div>
+      <div class="compare-item after-item"><span class="c-label">Cost Per Lead</span><span class="c-val">−19% to −40%</span></div>
+      <div class="compare-item after-item"><span class="c-label">Lead Quality</span><span class="c-val">+23% to +42%</span></div>
+      <div class="compare-item after-item"><span class="c-label">Reporting Cycle</span><span class="c-val">−60% (Automated)</span></div>
+      <div class="compare-item after-item"><span class="c-label">Conversion Rate</span><span class="c-val">+22% to +28%</span></div>
+      <div class="compare-item after-item"><span class="c-label">ROAS</span><span class="c-val">4x – 6x</span></div>
+      <div class="compare-item after-item"><span class="c-label">Audience Targeting</span><span class="c-val">ICP + ABM Precision</span></div>
+      <div class="compare-item after-item"><span class="c-label">Campaign Delays</span><span class="c-val">−40% Reduced</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="section" id="journey">
+  <div class="section-tag reveal">Career Timeline</div>
+  <h2 class="section-title reveal"><em>The</em> Journey</h2>
+  <div class="timeline-wrap reveal">
+    <div class="tl-line"></div>
+
+    <div class="tl-entry">
+      <div class="tl-year">2013 – 2016</div>
+      <div class="tl-content">
+        <div class="tl-company">MT Educare Ltd. · Mumbai</div>
+        <div class="tl-role">Digital Marketing Analyst — First Steps</div>
+        <div class="tl-pills">
+          <div class="tl-pill"><strong>−18% CPL</strong> YoY continuous optimization</div>
+          <div class="tl-pill b"><strong>+25%</strong> Lead-to-conversion via remarketing</div>
+          <div class="tl-pill">Seasonal campaign alignment mastered</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-entry">
+      <div class="tl-year">2018 – 2024</div>
+      <div class="tl-content">
+        <div class="tl-company">North American Marketers · Toronto, Canada</div>
+        <div class="tl-role">Sr. Performance Marketing Manager — Global Scale</div>
+        <div class="tl-pills">
+          <div class="tl-pill"><strong>4–6x ROAS</strong> across enterprise programs</div>
+          <div class="tl-pill o"><strong>−20–30% CPL</strong> attribution-led optimization</div>
+          <div class="tl-pill b"><strong>+38%</strong> Sales-qualified leads via LinkedIn ABM</div>
+          <div class="tl-pill p"><strong>−60%</strong> Reporting cycles via automation</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-entry">
+      <div class="tl-year">2021 – 2024</div>
+      <div class="tl-content">
+        <div class="tl-company">MPM Private Limited · Canada (Co-Founder)</div>
+        <div class="tl-role">Chief Marketing Officer — Built From Zero</div>
+        <div class="tl-pills">
+          <div class="tl-pill"><strong>130K+</strong> followers built organically</div>
+          <div class="tl-pill o"><strong>20M+</strong> content views generated</div>
+          <div class="tl-pill b"><strong>50+</strong> webinars & virtual events</div>
+          <div class="tl-pill p"><strong>+40%</strong> partner registrations</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-entry">
+      <div class="tl-year">Jun 2024 – Apr 2025</div>
+      <div class="tl-content">
+        <div class="tl-company">Ethinos Pvt. Ltd. · India</div>
+        <div class="tl-role">Sr. Manager Performance Marketing — Back to India</div>
+        <div class="tl-pills">
+          <div class="tl-pill"><strong>+23%</strong> lead quality improvement</div>
+          <div class="tl-pill o"><strong>−19% CPL</strong> maintained volume</div>
+          <div class="tl-pill b"><strong>3,000+</strong> qualified leads in peak periods</div>
+          <div class="tl-pill p"><strong>+28%</strong> landing page conversion via CRO</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-entry">
+      <div class="tl-year">May – Sep 2025</div>
+      <div class="tl-content">
+        <div class="tl-company">Mio Design · Mumbai</div>
+        <div class="tl-role">Head of Marketing (Brand Performance & Paid Media)</div>
+        <div class="tl-pills">
+          <div class="tl-pill"><strong>+22%</strong> campaign conversion efficiency</div>
+          <div class="tl-pill b"><strong>+32%</strong> lower-funnel contribution</div>
+          <div class="tl-pill o"><strong>−40%</strong> execution delays</div>
+          <div class="tl-pill p"><strong>3 Enterprise</strong> client wins supported</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-entry">
+      <div class="tl-year">Oct 2025 – Jan 2026</div>
+      <div class="tl-content">
+        <div class="tl-company">Freelance · Mumbai</div>
+        <div class="tl-role">Digital & Performance Marketing Consultant</div>
+        <div class="tl-pills">
+          <div class="tl-pill"><strong>₹1Cr+</strong> Google & Meta spend · 3.5–4.1x ROAS</div>
+          <div class="tl-pill o"><strong>+30–42%</strong> lead quality via funnel optimization</div>
+          <div class="tl-pill b"><strong>−60%</strong> reporting time with GA4 + Looker Studio</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BLOGS -->
+<section class="section" id="insights" style="background:#0a0a0a; border-top:1px solid rgba(255,255,255,0.05);">
+  <div class="section-tag reveal">Thought Leadership</div>
+  <h2 class="section-title reveal">Insights &<br><span>Blogs</span></h2>
+
+  <div class="blogs-grid reveal">
+    <div class="blog-card">
+      <span class="blog-tag bt-p">Performance</span>
+      <div class="blog-num">01</div>
+      <div class="blog-title">How I Cut CPL by 40% Without Killing Lead Volume</div>
+      <div class="blog-excerpt">The bid automation and audience segmentation playbook that breaks the cost-vs-scale myth forever.</div>
+      <div class="blog-meta"><span>8 min read</span><span>Google Ads</span></div>
+    </div>
+    <div class="blog-card">
+      <span class="blog-tag bt-s">Strategy</span>
+      <div class="blog-num">02</div>
+      <div class="blog-title">ABM on LinkedIn: The Enterprise Lead Quality Cheat Code</div>
+      <div class="blog-excerpt">Intent-based targeting drove +38% SQLs for North American enterprise clients. Here's the exact framework.</div>
+      <div class="blog-meta"><span>10 min read</span><span>LinkedIn Ads</span></div>
+    </div>
+    <div class="blog-card">
+      <span class="blog-tag bt-d">Data</span>
+      <div class="blog-num">03</div>
+      <div class="blog-title">GA4 + Looker Studio: Dashboards Your CEO Will Actually Use</div>
+      <div class="blog-excerpt">60% faster reporting isn't magic — it's architecture. A practical guide to measurement frameworks.</div>
+      <div class="blog-meta"><span>12 min read</span><span>Analytics</span></div>
+    </div>
+    <div class="blog-card">
+      <span class="blog-tag bt-p">Performance</span>
+      <div class="blog-num">04</div>
+      <div class="blog-title">Your Attribution Model Is Lying to You</div>
+      <div class="blog-excerpt">Multi-touch attribution changed everything for enterprise accounts. Stop optimizing to the wrong signals.</div>
+      <div class="blog-meta"><span>9 min read</span><span>Attribution</span></div>
+    </div>
+    <div class="blog-card">
+      <span class="blog-tag bt-s">Strategy</span>
+      <div class="blog-num">05</div>
+      <div class="blog-title">YouTube Ads in 2025: Upper-Funnel Is Back (And It Converts)</div>
+      <div class="blog-excerpt">How integrated video + performance activations boosted lower-funnel contribution by 32% for a D2C brand.</div>
+      <div class="blog-meta"><span>7 min read</span><span>YouTube</span></div>
+    </div>
+    <div class="blog-card">
+      <span class="blog-tag bt-d">Data</span>
+      <div class="blog-num">06</div>
+      <div class="blog-title">CRO Isn't Optional: +28% Conversions in 60 Days</div>
+      <div class="blog-excerpt">Ad spend without CRO is a leaky bucket. My step-by-step A/B testing process that moves the needle.</div>
+      <div class="blog-meta"><span>11 min read</span><span>CRO</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="section clients-section" id="clients">
+  <div class="section-tag reveal">Portfolio</div>
+  <h2 class="section-title reveal" style="color:var(--white)">Brands I've <span>Scaled</span></h2>
+  <div class="clients-flow reveal">
+    <div class="client-tag">Zepto</div>
+    <div class="client-tag">Kotak Mahindra Bank</div>
+    <div class="client-tag">Adani Realty</div>
+    <div class="client-tag">Bank of America</div>
+    <div class="client-tag">Bajaj</div>
+    <div class="client-tag">MTEducare (Zee Learn)</div>
+    <div class="client-tag">India Bonds</div>
+    <div class="client-tag">Ryan International School</div>
+    <div class="client-tag">Netomi</div>
+    <div class="client-tag">ThinKitchen</div>
+    <div class="client-tag">Aditi Toys</div>
+    <div class="client-tag">Trilegal</div>
+    <div class="client-tag">Martal Group</div>
+    <div class="client-tag">University of Guelph Humber</div>
+    <div class="client-tag">Kipling Housing</div>
+    <div class="client-tag">+ Many More</div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" style="padding-top:0;">
+  <div class="section-tag reveal">Competencies</div>
+  <h2 class="section-title reveal">What I <span>Bring</span></h2>
+  <div class="skills-wrap reveal">
+    <div class="skill-group">
+      <div class="skill-group-title">Paid Media</div>
+      <ul class="skill-list">
+        <li>Paid Search · Google Ads · SA360</li>
+        <li>Display & Programmatic Advertising</li>
+        <li>LinkedIn Ads · ABM & Enterprise Targeting</li>
+        <li>YouTube & Online Video Strategy</li>
+        <li>Instagram & Meta Ads</li>
+        <li>eCommerce Growth Marketing</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Strategy & Analytics</div>
+      <ul class="skill-list">
+        <li>Full-Funnel & Buying Journey Strategy</li>
+        <li>ICP Definition & Audience Segmentation</li>
+        <li>Attribution Modeling (Simple & Multi-Touch)</li>
+        <li>GA4 · Looker Studio · Advanced Measurement</li>
+        <li>A/B/C Testing & CRO</li>
+        <li>Marketing Automation & Martech Integration</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg-num">6x</div>
+  <h2>Let's Build<br>Something Big.</h2>
+  <div class="cta-row">
+    <div class="cta-contact-info">
+      Get in touch
+      <a href="mailto:kkishoredasd@gmail.com">kkishoredasd@gmail.com</a>
+      <a href="tel:+919324268239">+91 93242 68239</a>
+    </div>
+    <a href="mailto:kkishoredasd@gmail.com" class="cta-btn">Start a Conversation →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Kishore Das<span>.</span></div>
+  <div class="footer-info">Mumbai, India · 12+ Years in Digital Performance Marketing</div>
+  <div class="footer-links">
+    <a href="mailto:kkishoredasd@gmail.com">Email</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">Resume</a>
+  </div>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  // Cursor states
+  document.querySelectorAll('a, button, .platform-card, .blog-card, .client-tag').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px';
+      cursor.style.height = '20px';
+      cursor.style.background = 'transparent';
+      ring.style.width = '60px';
+      ring.style.height = '60px';
+      ring.style.borderColor = 'rgba(198,241,53,0.7)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '10px';
+      cursor.style.height = '10px';
+      cursor.style.background = 'var(--lime)';
+      ring.style.width = '40px';
+      ring.style.height = '40px';
+      ring.style.borderColor = 'rgba(198,241,53,0.4)';
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Parallax hero bg text
+  const bgText = document.querySelector('.hero-bg-text');
+  if (bgText) {
+    document.addEventListener('mousemove', e => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 20;
+      const y = (e.clientY / window.innerHeight - 0.5) * 10;
+      bgText.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+    });
+  }
+</script>
+</body>
+</html>
